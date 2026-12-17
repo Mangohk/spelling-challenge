@@ -108,7 +108,7 @@ test('S1 S4 R1 stage3 roster, button, and stage1/2 content stay put', () => {
   assert.ok(btn, 'third stage button');
   assert.match(btn.textContent, /Stage Three/);
   assert.match(btn.textContent, /Traveling means/);
-  assert.equal(document.querySelectorAll('.stage-btn').length, 3);
+  assert.equal(document.querySelectorAll('.stage-btn').length, 4);
 
   const stage = spell.state.stage;
   assert.equal(stage.id, 'stage3');

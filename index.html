@@ -631,6 +631,12 @@
     .fighter.mini img {
       filter: drop-shadow(0 0 10px rgba(240, 180, 60, 0.85)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
     }
+    /* Stage 4 only, and only while the arena is tall enough to keep the name.
+       Stages 1–3 keep the shared 60% art box. Short screens do too. */
+    @media (min-height: 700px) {
+      #battle.stage-stage4 .fighter.mini .fighter-art { height: 68%; }
+      #battle.stage-stage4 .fighter.boss .fighter-art { height: 74%; }
+    }
     .fighter h3 {
       margin: 0 auto 0.02rem;
       font-family: 'Fredoka', cursive, sans-serif;
@@ -2203,6 +2209,10 @@
           <strong>Stage Three</strong>
           <span>Traveling means</span>
         </button>
+        <button type="button" class="stage-btn" id="stage-btn-4" data-stage="stage4" aria-pressed="false">
+          <strong>Stage Four</strong>
+          <span>Jobs &amp; family</span>
+        </button>
       </div>
       <div class="actions center">
         <button type="button" class="btn" id="start-btn">Start Adventure</button>
@@ -2456,6 +2466,45 @@
       { id: 's3-boss', name: 'Island Guide', img: 'assets/monsters/m-island-guide.png', hp: 28, atk: 2, role: 'boss' }
     ];
 
+    // Stage 4 Jobs & family. One shared pool for normal, mini, and boss.
+    // No word images and no boss-only extras. "NET" stays uppercase.
+    const JOBS_FAMILY_WORDS = [
+      { word: 'postman' },
+      { word: 'bring letters' },
+      { word: 'policeman' },
+      { word: 'policewoman' },
+      { word: 'catch bad people' },
+      { word: 'waitress' },
+      { word: 'waiter' },
+      { word: 'serve food' },
+      { word: 'housewife' },
+      { word: 'look after' },
+      { word: 'family' },
+      { word: 'brothers' },
+      { word: 'sisters' },
+      { word: 'older brother' },
+      { word: 'dad' },
+      { word: 'job' },
+      { word: 'teacher' },
+      { word: 'school' },
+      { word: 'teach' },
+      { word: 'NET' },
+      { word: 'mum' },
+      { word: 'doctor' },
+      { word: 'sick people' },
+      { word: 'scared' }
+    ];
+    const STAGE_FOUR_MONSTERS = [
+      { id: 's4-m01', name: 'Postman Slime', img: 'assets/monsters/m-postman-slime.png', hp: 1, atk: 1, role: 'normal' },
+      { id: 's4-m02', name: 'Police Pup', img: 'assets/monsters/m-police-pup.png', hp: 6, atk: 1, role: 'normal' },
+      { id: 's4-m03', name: 'Waitress Wisp', img: 'assets/monsters/m-waitress-wisp.png', hp: 6, atk: 1, role: 'normal' },
+      { id: 's4-m04', name: 'Housewife Hare', img: 'assets/monsters/m-housewife-hare.png', hp: 6, atk: 1, role: 'normal' },
+      { id: 's4-m05', name: 'Teacher Turtle', img: 'assets/monsters/m-teacher-turtle.png', hp: 6, atk: 1, role: 'normal' },
+      { id: 's4-m06', name: 'Mum Moth', img: 'assets/monsters/m-mum-moth.png', hp: 6, atk: 1, role: 'normal' },
+      { id: 's4-mini', name: 'Family Fox', img: 'assets/monsters/m-family-fox.png', hp: 14, atk: 2, role: 'mini' },
+      { id: 's4-boss', name: 'Doctor Drake', img: 'assets/monsters/m-doctor-drake.png', hp: 28, atk: 2, role: 'boss' }
+    ];
+
     const STAGES = [
       {
         id: 'stage1',
@@ -2479,6 +2528,13 @@
         bossWords: TRAVEL_BOSS_WORDS,
         monsters: STAGE_THREE_MONSTERS,
         bg: 'assets/bg-city-travel-day.png'
+      },
+      {
+        id: 'stage4',
+        label: 'Stage Four',
+        labelEn: 'Stage Four',
+        words: JOBS_FAMILY_WORDS,
+        monsters: STAGE_FOUR_MONSTERS
       }
     ];
 
@@ -2857,6 +2913,12 @@
       if (els.titleHint) els.titleHint.textContent = TITLE_COPY.hint;
     }
 
+    function syncBattleStageClass() {
+      if (!els.battle || !state.stage) return;
+      els.battle.classList.remove('stage-stage1', 'stage-stage2', 'stage-stage3', 'stage-stage4');
+      els.battle.classList.add('stage-' + state.stage.id);
+    }
+
     function setStageSelection(stageId) {
       state.stageId = stageId;
       state.stage = getStageById(stageId);
@@ -2865,6 +2927,7 @@
       });
       renderTitleCopy();
       applyStageBackdrop(state.stage);
+      syncBattleStageClass();
     }
 
     const DEFAULT_STAGE_BG = 'assets/scene.png';
@@ -4528,6 +4591,7 @@
     }
 
     function beginBattle() {
+      syncBattleStageClass();
       state.monster = createMonster();
       state.amuletArmed = false;
       state.falling = false;
