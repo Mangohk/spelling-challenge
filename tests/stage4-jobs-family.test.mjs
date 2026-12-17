@@ -297,8 +297,10 @@ test('Stage 4 battle shows each locked monster and never a Stage 1–3 word imag
   assert.equal(spell.state.monster.role, 'boss');
   assert.equal(document.getElementById('battle').classList.contains('stage-stage4'), true);
   assert.equal(document.getElementById('monster-panel').classList.contains('boss'), true);
-  assert.match(html, /@media \(min-height:\s*700px\) and \(max-width:\s*999px\)\s*\{[^}]*#battle\.stage-stage4 \.fighter\.mini \.fighter-art\s*\{\s*height:\s*68%/);
+  assert.match(html, /@media \(min-height:\s*700px\) and \(max-width:\s*999px\)/);
+  assert.match(html, /#battle\.stage-stage4 \.fighter\.mini \.fighter-art\s*\{\s*height:\s*68%/);
   assert.match(html, /#battle\.stage-stage4 \.fighter\.boss \.fighter-art\s*\{\s*height:\s*74%/);
+  assert.match(html, /#battle\.stage-stage4 \.fighter \.tag\s*\{\s*min-height:\s*1\.15em/);
   spell.state.index = 6;
   spell.beginBattle();
   assert.equal(document.getElementById('monster-name').textContent, 'Family Fox');
@@ -432,7 +434,8 @@ test('global rules still hold on Stage 4: deplete, pick/fill, blanks, hint, HP, 
   assert.equal(spell.state.hero.atk, 3);
 
   assert.match(html, /\.slot-word\s*\{[^}]*flex-wrap:\s*nowrap/);
-  assert.match(html, /@media \(min-width:\s*1000px\) and \(max-height:\s*860px\)/);
+  assert.match(html, /@media \(min-width:\s*1000px\) and \(max-height:\s*860px\)[\s\S]*?#battle\.screen\.active\.stage-stage4 \{/);
+  assert.doesNotMatch(html, /@media \(min-width:\s*1000px\) and \(max-height:\s*860px\)[\s\S]*?#battle\.screen\.active \{/);
   assert.match(html, /@media \(max-width:\s*499px\)/);
   assert.match(html, /--vv-height/);
   assert.match(html, /@media \(orientation:\s*portrait\) and \(min-width:\s*700px\) and \(max-width:\s*1100px\) and \(max-height:\s*1400px\)/);
