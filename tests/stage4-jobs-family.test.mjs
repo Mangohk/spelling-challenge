@@ -297,7 +297,7 @@ test('Stage 4 battle shows each locked monster and never a Stage 1–3 word imag
   assert.equal(spell.state.monster.role, 'boss');
   assert.equal(document.getElementById('battle').classList.contains('stage-stage4'), true);
   assert.equal(document.getElementById('monster-panel').classList.contains('boss'), true);
-  assert.match(html, /@media \(min-height:\s*700px\)\s*\{[^}]*#battle\.stage-stage4 \.fighter\.mini \.fighter-art\s*\{\s*height:\s*68%/);
+  assert.match(html, /@media \(min-height:\s*700px\) and \(max-width:\s*999px\)\s*\{[^}]*#battle\.stage-stage4 \.fighter\.mini \.fighter-art\s*\{\s*height:\s*68%/);
   assert.match(html, /#battle\.stage-stage4 \.fighter\.boss \.fighter-art\s*\{\s*height:\s*74%/);
   spell.state.index = 6;
   spell.beginBattle();
@@ -431,8 +431,73 @@ test('global rules still hold on Stage 4: deplete, pick/fill, blanks, hint, HP, 
   spell.applyLoot({ id: 'crystal_blade', name: 'Crystal Heart Blade', kind: 'atk', value: 3 });
   assert.equal(spell.state.hero.atk, 3);
 
+  assert.match(html, /\.slot-word\s*\{[^}]*flex-wrap:\s*nowrap/);
+  assert.match(html, /@media \(min-width:\s*1000px\) and \(max-height:\s*860px\)/);
   assert.match(html, /@media \(max-width:\s*499px\)/);
   assert.match(html, /--vv-height/);
   assert.match(html, /@media \(orientation:\s*portrait\) and \(min-width:\s*700px\) and \(max-width:\s*1100px\) and \(max-height:\s*1400px\)/);
   assert.match(html, /\.keyboard\[hidden\],\s*\.slots\[hidden\],\s*\.pick-choices\[hidden\]\s*\{[^}]*display:\s*none\s*!important/);
+});
+
+test('a new run after the boss shows Fight 1 in Fill and Pick, and phrases stay whole words', async () => {
+  const { document, spell } = load('test=1&stage=stage4&skipTravel=1&forceMode=fill&forceWord=postman');
+  document.getElementById('start-btn').click();
+  await wait(40);
+  spell.state.index = 7;
+  spell.beginBattle();
+  assert.equal(document.getElementById('monster-name').textContent, 'Doctor Drake');
+  assert.match(document.getElementById('monster-img').dataset.portrait, /m-doctor-drake\.png$/);
+  assert.equal(document.getElementById('monster-img').alt, 'Doctor Drake');
+
+  document.getElementById('home-btn').click();
+  assert.equal(document.getElementById('title').classList.contains('active'), true);
+  document.querySelector('[data-stage="stage4"]').click();
+  document.getElementById('start-btn').click();
+  await wait(40);
+
+  const fillImg = document.getElementById('monster-img');
+  assert.equal(spell.state.index, 0);
+  assert.equal(document.getElementById('monster-name').textContent, 'Postman Slime');
+  assert.equal(document.getElementById('monster-tag').textContent, 'Monster');
+  assert.match(fillImg.dataset.portrait, /m-postman-slime\.png$/);
+  assert.match(fillImg.getAttribute('src') || fillImg.src, /m-postman-slime\.png/);
+  assert.equal(fillImg.alt, 'Postman Slime');
+  assert.equal(fillImg.closest('#monster-panel'), document.getElementById('monster-panel'));
+  assert.equal(document.getElementById('mode-pill').textContent, 'Fill');
+
+  spell.state.forceMode = 'pick';
+  spell.state.forceWord = 'policeman';
+  spell.preparePuzzle();
+  const pickImg = document.getElementById('monster-img');
+  assert.equal(document.getElementById('mode-pill').textContent, 'Pick');
+  assert.equal(document.getElementById('monster-name').textContent, 'Postman Slime');
+  assert.match(pickImg.dataset.portrait, /m-postman-slime\.png$/);
+  assert.match(pickImg.getAttribute('src') || pickImg.src, /m-postman-slime\.png/);
+  assert.equal(pickImg.alt, 'Postman Slime');
+  assert.equal(pickImg.isConnected, true);
+  assert.notEqual(pickImg, fillImg);
+  assert.equal(document.querySelectorAll('#monster-img').length, 1);
+
+  spell.state.forceMode = 'fill';
+  spell.state.forceWord = 'older brother';
+  spell.preparePuzzle();
+  const groups = [...document.querySelectorAll('#slots .slot-word')];
+  assert.equal(groups.length, 2);
+  assert.deepEqual(groups.map((group) => [...group.querySelectorAll('.slot')].map((slot) => slot.dataset.index)), [
+    ['0', '1', '2', '3', '4'],
+    ['6', '7', '8', '9', '10', '11', '12']
+  ]);
+  assert.equal(document.querySelector('#slots .slot.space'), null);
+
+  spell.state.forceWord = 'policeman';
+  spell.preparePuzzle();
+  const one = [...document.querySelectorAll('#slots .slot-word')];
+  assert.equal(one.length, 1);
+  assert.equal(one[0].querySelectorAll('.slot').length, 'policeman'.length);
+
+  spell.state.forceWord = 'catch bad people';
+  spell.preparePuzzle();
+  const three = [...document.querySelectorAll('#slots .slot-word')];
+  assert.equal(three.length, 3);
+  assert.deepEqual(three.map((group) => group.querySelectorAll('.slot').length), [5, 3, 6]);
 });
