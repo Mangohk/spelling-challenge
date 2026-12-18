@@ -434,6 +434,8 @@ test('global rules still hold on Stage 4: deplete, pick/fill, blanks, hint, HP, 
   assert.equal(spell.state.hero.atk, 3);
 
   assert.match(html, /\.slot-word\s*\{[^}]*flex-wrap:\s*nowrap/);
+  assert.match(html, /\.slot-row\s*\{[^}]*column-gap:\s*1\.6rem/);
+  assert.match(html, /#battle \.slot-row\s*\{[^}]*column-gap:\s*1rem/);
   assert.match(html, /@media \(min-width:\s*1000px\) and \(max-height:\s*860px\)[\s\S]*?#battle\.screen\.active\.stage-stage4 \{/);
   assert.doesNotMatch(html, /@media \(min-width:\s*1000px\) and \(max-height:\s*860px\)[\s\S]*?#battle\.screen\.active \{/);
   assert.match(html, /@media \(max-width:\s*499px\)/);
