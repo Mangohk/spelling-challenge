@@ -846,6 +846,7 @@
       row-gap: 0.4rem;
       column-gap: 1.6rem;
       max-width: 100%;
+      position: relative;
     }
     .slot-word {
       display: flex;
@@ -853,6 +854,27 @@
       justify-content: center;
       gap: 0.4rem;
       max-width: 100%;
+    }
+    /* Out-of-flow space mark between same-line Fill words. Not a letter slot. */
+    .slot-space {
+      position: absolute;
+      display: none;
+      transform: translate(-50%, -20%);
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+      color: #5f8a76;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0;
+      width: 14px;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
     }
     .slot {
       position: relative;
@@ -1384,6 +1406,10 @@
       #battle .slot-word {
         gap: 0.14rem;
       }
+      #battle .slot-space {
+        width: 10px;
+        font-size: 0.95rem;
+      }
       #battle .slot {
         width: 2.85rem;
         height: 2.85rem;
@@ -1798,6 +1824,87 @@
         height: 146px;
         min-height: 136px;
         max-height: 150px;
+      }
+    }
+    /* Stage 4 word images stay inside Stage 4 selectors so Stages 1–3 keep cover and prior sizes. */
+    #battle.stage-stage4 .meaning .word-prompt-img {
+      object-fit: contain;
+      background: #f7fffb;
+      border-color: #cfe6dc;
+    }
+    @media (max-width: 499px) {
+      #battle.stage-stage4 .meaning .word-prompt-img {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        max-width: 56px;
+        min-height: 56px;
+        max-height: 56px;
+        object-fit: contain;
+      }
+    }
+    @media (orientation: portrait) and (min-width: 700px) and (max-width: 1100px) and (max-height: 1400px) {
+      #battle.stage-stage4 .meaning .word-prompt-img {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        max-width: 56px;
+        min-height: 56px;
+        max-height: 56px;
+        object-fit: contain;
+      }
+      #battle.screen.active.stage-stage4 .pocket {
+        margin-top: 10px;
+      }
+    }
+    @media (min-width: 1000px) and (max-height: 860px) {
+      #battle.stage-stage4 .meaning .word-prompt-img {
+        width: 104px;
+        height: 104px;
+        min-width: 104px;
+        max-width: 104px;
+        min-height: 104px;
+        max-height: 104px;
+        object-fit: contain;
+        border-width: 2px;
+        border-radius: 0.7rem;
+      }
+    }
+    @media (min-width: 1000px) and (max-height: 790px) {
+      #battle.stage-stage4 .meaning .word-prompt-img {
+        width: 84px;
+        height: 84px;
+        min-width: 84px;
+        max-width: 84px;
+        min-height: 84px;
+        max-height: 84px;
+        object-fit: contain;
+      }
+    }
+    /* 1366×768 Pick: 84px prompt leaves the stem 5px past battle-main.
+       Tighten only the stem gap so the locked image size stays 84px. */
+    @media (min-width: 1000px) and (max-height: 790px) and (min-height: 721px) {
+      #battle.screen.active.stage-stage4.mode-pick #pick-stem {
+        margin-bottom: 0.1rem;
+      }
+    }
+    @media (min-width: 1000px) and (max-height: 720px) {
+      #battle.stage-stage4 .meaning .word-prompt-img {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        max-width: 56px;
+        min-height: 56px;
+        max-height: 56px;
+        object-fit: contain;
+      }
+      #battle.screen.active.stage-stage4.mode-pick .pick-choice {
+        min-height: 2.35rem;
+        padding-top: 0.28rem;
+        padding-bottom: 0.28rem;
+      }
+      #battle.screen.active.stage-stage4.mode-pick > .play-dock > .battle-actions {
+        margin-bottom: 0.45rem;
       }
     }
     .key {
@@ -2665,32 +2772,32 @@
     ];
 
     // Stage 4 Jobs & family. One shared pool for normal, mini, and boss.
-    // No word images and no boss-only extras. "NET" stays uppercase.
+    // Each word has its own word image. No boss-only extras. "NET" stays uppercase.
     const JOBS_FAMILY_WORDS = [
-      { word: 'postman' },
-      { word: 'bring letters' },
-      { word: 'policeman' },
-      { word: 'policewoman' },
-      { word: 'catch bad people' },
-      { word: 'waitress' },
-      { word: 'waiter' },
-      { word: 'serve food' },
-      { word: 'housewife' },
-      { word: 'look after' },
-      { word: 'family' },
-      { word: 'brothers' },
-      { word: 'sisters' },
-      { word: 'older brother' },
-      { word: 'dad' },
-      { word: 'job' },
-      { word: 'teacher' },
-      { word: 'school' },
-      { word: 'teach' },
-      { word: 'NET' },
-      { word: 'mum' },
-      { word: 'doctor' },
-      { word: 'sick people' },
-      { word: 'scared' }
+      { word: 'postman', img: 'assets/words/postman.png' },
+      { word: 'bring letters', img: 'assets/words/bring-letters.png' },
+      { word: 'policeman', img: 'assets/words/policeman.png' },
+      { word: 'policewoman', img: 'assets/words/policewoman.png' },
+      { word: 'catch bad people', img: 'assets/words/catch-bad-people.png' },
+      { word: 'waitress', img: 'assets/words/waitress.png' },
+      { word: 'waiter', img: 'assets/words/waiter.png' },
+      { word: 'serve food', img: 'assets/words/serve-food.png' },
+      { word: 'housewife', img: 'assets/words/housewife.png' },
+      { word: 'look after', img: 'assets/words/look-after.png' },
+      { word: 'family', img: 'assets/words/family.png' },
+      { word: 'brothers', img: 'assets/words/brothers.png' },
+      { word: 'sisters', img: 'assets/words/sisters.png' },
+      { word: 'older brother', img: 'assets/words/older-brother.png' },
+      { word: 'dad', img: 'assets/words/dad.png' },
+      { word: 'job', img: 'assets/words/job.png' },
+      { word: 'teacher', img: 'assets/words/teacher.png' },
+      { word: 'school', img: 'assets/words/school.png' },
+      { word: 'teach', img: 'assets/words/teach.png' },
+      { word: 'NET', img: 'assets/words/net.png' },
+      { word: 'mum', img: 'assets/words/mum.png' },
+      { word: 'doctor', img: 'assets/words/doctor.png' },
+      { word: 'sick people', img: 'assets/words/sick-people.png' },
+      { word: 'scared', img: 'assets/words/scared.png' }
     ];
     const STAGE_FOUR_MONSTERS = [
       { id: 's4-m01', name: 'Postman Slime', img: 'assets/monsters/m-postman-slime.png', hp: 1, atk: 1, role: 'normal' },
@@ -3211,7 +3318,14 @@
       vv.addEventListener('scroll', schedulePlayDockAnchor);
       window.addEventListener('resize', schedulePlayDockAnchor);
       window.addEventListener('resize', fitSlotWords);
-      window.addEventListener('orientationchange', schedulePlayDockAnchor);
+      window.addEventListener('orientationchange', () => {
+        schedulePlayDockAnchor();
+        fitSlotWords();
+        requestAnimationFrame(fitSlotWords);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => fitSlotWords()).catch(() => {});
+      }
       try {
         window.matchMedia('(max-width: 499px)').addEventListener('change', schedulePlayDockAnchor);
       } catch (err) {
@@ -3576,7 +3690,10 @@
       const row = els.slots && els.slots.querySelector('.slot-row');
       if (!row) return;
       const available = row.clientWidth;
-      if (!available) return;
+      if (!available) {
+        updateSlotSpaces();
+        return;
+      }
       row.querySelectorAll('.slot-word').forEach((word) => {
         const slots = [...word.querySelectorAll('.slot')];
         slots.forEach((slot) => {
@@ -3603,6 +3720,35 @@
         shrink(Math.max(0.55, available / word.scrollWidth));
         if (word.scrollWidth > available + 1) shrink(available / word.scrollWidth);
       });
+      updateSlotSpaces();
+    }
+
+    function updateSlotSpaces() {
+      const row = els.slots && els.slots.querySelector('.slot-row');
+      if (!row) return;
+      const words = [...row.querySelectorAll(':scope > .slot-word')];
+      const marks = [...row.querySelectorAll(':scope > .slot-space')];
+      const rowRect = row.getBoundingClientRect();
+      marks.forEach((mark, index) => {
+        const prev = words[index];
+        const next = words[index + 1];
+        if (!prev || !next) {
+          mark.style.display = 'none';
+          return;
+        }
+        const prevRect = prev.getBoundingClientRect();
+        const nextRect = next.getBoundingClientRect();
+        const sameLine = Math.abs(prevRect.top - nextRect.top) <= 4;
+        if (!sameLine) {
+          mark.style.display = 'none';
+          return;
+        }
+        const midX = (prevRect.right + nextRect.left) / 2 - rowRect.left;
+        const baseline = prevRect.top - rowRect.top + prevRect.height * 0.76;
+        mark.style.left = `${midX}px`;
+        mark.style.top = `${baseline}px`;
+        mark.style.display = 'block';
+      });
     }
 
     function renderSlots() {
@@ -3619,6 +3765,14 @@
       [...item.word].forEach((ch, i) => {
         // Spaces separate words. A line may break only between those groups.
         if (ch === ' ') {
+          if (word) {
+            const mark = document.createElement('span');
+            mark.className = 'slot-space';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = '_';
+            mark.style.display = 'none';
+            row.appendChild(mark);
+          }
           word = null;
           return;
         }
@@ -3657,7 +3811,52 @@
         word.appendChild(slot);
       });
       fitSlotWords();
-      requestAnimationFrame(fitSlotWords);
+      requestAnimationFrame(() => {
+        fitSlotWords();
+      });
+    }
+
+    let wordPromptToken = 0;
+
+    function hideWordPromptImg(img) {
+      const target = img || els.wordPromptImg;
+      if (!target) return;
+      target.hidden = true;
+      target.removeAttribute('src');
+      target.alt = '';
+    }
+
+    function setWordPromptImg(src) {
+      wordPromptToken += 1;
+      const token = wordPromptToken;
+      const prev = els.wordPromptImg;
+      if (!prev) return;
+      const img = document.createElement('img');
+      img.className = 'word-prompt-img';
+      img.id = 'word-prompt-img';
+      img.hidden = true;
+      img.alt = src ? 'Spell this word' : '';
+      prev.replaceWith(img);
+      els.wordPromptImg = img;
+      if (!src) return;
+
+      const canMeasure = typeof img.decode === 'function';
+      const settle = (ok) => {
+        if (token !== wordPromptToken || img !== els.wordPromptImg) return;
+        if (ok && (!canMeasure || img.naturalWidth > 0)) {
+          img.hidden = false;
+          return;
+        }
+        hideWordPromptImg(img);
+      };
+      img.addEventListener('load', () => settle(true));
+      img.addEventListener('error', () => settle(false));
+      img.src = src;
+      if (!canMeasure) {
+        settle(true);
+        return;
+      }
+      if (img.complete) settle(img.naturalWidth > 0);
     }
 
     function firstEmptyCursor() {
@@ -4066,15 +4265,7 @@
       els.checkBtn.textContent = 'Attack!';
       els.speakBtn.disabled = false;
       hideSpellHero();
-      if (item.img) {
-        els.wordPromptImg.hidden = false;
-        els.wordPromptImg.src = item.img;
-        els.wordPromptImg.alt = 'Spell this word';
-      } else {
-        els.wordPromptImg.hidden = true;
-        els.wordPromptImg.removeAttribute('src');
-        els.wordPromptImg.alt = '';
-      }
+      setWordPromptImg(item.img || '');
       els.wordClue.textContent = item.clue || 'Listen carefully, then spell the word.';
       applyModeChrome();
       if (state.mode === 'pick') {
@@ -4117,6 +4308,7 @@
         }
         slot.textContent = word[index].toUpperCase();
       });
+      updateSlotSpaces();
     }
 
     function hideSpellHero() {
